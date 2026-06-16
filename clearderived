@@ -1,0 +1,4 @@
+#!/usr/bin/env zsh
+echo "Clearing Xcode Derived Data..."
+rm -rf ~/Library/Developer/Xcode/DerivedData/*
+echo "Derived Data has been cleared"
