@@ -1,4 +1,9 @@
 #!/usr/bin/env zsh
-echo "Clearing Xcode Derived Data..."
-rm -rf ~/Library/Developer/Xcode/DerivedData/*
-echo "Derived Data has been cleared"
+read "response?Delete derived data? (y/n) "
+if [[ "$response" == "y" ]]; then
+   echo "Clearing derived data"
+   rm -rf ~/Library/Developer/Xcode/DerivedData/*
+   echo "Derived data has been cleared."
+else 
+   echo "Cancelled."
+fi
