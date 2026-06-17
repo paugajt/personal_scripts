@@ -1,0 +1,20 @@
+#!/usr/bin/env zsh
+
+echo "Checking Trash..."
+
+item_count=$(osascript -e 'tell application "Finder" to count items of trash')
+
+if [[ "$item_count" -eq 0 ]]; then
+  echo "Trash is already empty."
+  exit 0
+fi
+
+echo "There are $item_count item(s) in your Trash."
+read "response?Are you sure you want to permanently delete these items? (y/n) "
+
+if [[ "$response" == "y" ]]; then
+  osascript -e 'tell application "Finder" to empty trash'
+  echo "Trash emptied."
+else
+  echo "Cancelled. Nothing was deleted."
+fi
